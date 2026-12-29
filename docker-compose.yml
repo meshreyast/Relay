@@ -3,7 +3,7 @@ services:
         image: postgres:18
         environment:
             POSTGRES_USER: relay
-            POSTGRES_PASSWORD: root
+            POSTGRES_PASSWORD: ${DB_PASSWORD}
             POSTGRES_DB: relay
         ports:
             - "5432:5432"
