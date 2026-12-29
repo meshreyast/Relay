@@ -88,7 +88,7 @@ Keep `data/` and `scripts/` side by side inside `capstone-pack/`. The smoke test
 
 **Steps for each objective**
 
-- [ ] **1.1** The Spring Boot app starts and connects to PostgreSQL running in Docker.
+- [✓] **1.1** The Spring Boot app starts and connects to PostgreSQL running in Docker.
 
   1. Install Docker Desktop. On Windows, accept the WSL 2 option. Check it with `docker --version`, then `docker run hello-world`.
   2. Learn five words before going on. An **image** is a template. A **container** is a running copy of an image. A **volume** is storage that outlives the container. A **port mapping** lets your laptop reach into the container. **Compose** is one file that describes your containers.
