@@ -111,7 +111,7 @@ Keep `data/` and `scripts/` side by side inside `capstone-pack/`. The smoke test
       - "Password authentication failed": the password is only set when the volume is first created. If you changed it later, run `docker compose down -v` and start again.
       - "Port is already allocated": another PostgreSQL is using 5432. Map `5433:5432` and change the URL to match.
 
-- [ ] **1.2** Database changes are versioned migrations, not automatic schema generation.
+- [✓] **1.2** Database changes are versioned migrations, not automatic schema generation.
 
   1. Understand the problem. Hibernate can create tables for you, but it can't safely change a database that already holds data. Flyway runs numbered SQL files once each, in order.
   2. Set `spring.jpa.hibernate.ddl-auto` to `validate`. Hibernate then only checks that your classes match the database.
@@ -120,7 +120,7 @@ Keep `data/` and `scripts/` side by side inside `capstone-pack/`. The smoke test
   5. Edit the file you already ran and restart. Read the checksum error. This teaches the main rule: never edit an applied migration, add a new one.
   6. Delete the practice file and reset with `docker compose down -v` before milestone 2.
 
-- [ ] **1.3** The database password, mock world URL and API token come from configuration, not code.
+- [✓] **1.3** The database password, mock world URL and API token come from configuration, not code.
 
   1. List every value that is secret or differs between machines.
   2. In `application.yaml`, replace each with a placeholder such as `${DB_PASSWORD}`. Spring fills it from an environment variable.
@@ -130,7 +130,7 @@ Keep `data/` and `scripts/` side by side inside `capstone-pack/`. The smoke test
   6. Group your own settings, such as the mock world URL, in one class using `@ConfigurationProperties`.
   7. Check: remove one variable and start the app. It should fail at once with a clear message.
 
-- [ ] **1.4** Every API error has the same shape, as described in `API_CONTRACT.md`.
+- [✓] **1.4** Every API error has the same shape, as described in `API_CONTRACT.md`.
 
   1. Read "Error Responses" in `API_CONTRACT.md`. Note the shape and the table of status codes.
   2. Create a small type that represents that error shape.
